@@ -4,11 +4,14 @@ Verification programs and recorded outputs accompanying *Sharp restricted sums
 in the prime affine plane and rank-two Property D*,
 [arXiv:2612.07936](https://arxiv.org/abs/2612.07936).
 
-The `arxiv-v2` tag fixes the verification files accompanying the revised paper.
+The `arxiv-v2-revised` tag fixes the verification files accompanying the revised
+paper. The earlier `arxiv-v2` tag remains available.
 
 The suite runs ten symbolic and exhaustive checks and compares their outputs
-byte for byte with the included logs. It requires no external dataset or
-network access. The mathematical reductions and the scope of the computations
+byte for byte with the included logs. The ramification resultant is retained
+as an optional independent check; the revised paper proves that lemma by a
+short quartic-invariant argument. No external dataset or network access is
+needed. The mathematical reductions and the scope of the computations
 are described in the manuscript and the [verification guide](anc/verify/README.md).
 
 ## Requirements

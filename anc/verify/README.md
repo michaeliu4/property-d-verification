@@ -19,7 +19,7 @@ python3 verify.py
 The driver locates inputs relative to its own file, compiles C++ programs in a
 temporary directory, and compares all ten outputs byte for byte with the
 recorded logs: the original seven checks, both complete five-element-field
-checks, and the ramification certificate. No network access or other data files are needed. The expected
+checks, and the optional ramification cross-check. No network access or other data files are needed. The expected
 summary is `verify.log`. These checks were replayed with Python 3.14,
 SymPy 1.14.0, and Apple clang 16.0.0.
 
@@ -87,11 +87,13 @@ The three-element-field case has an elementary proof in the article and needs
 no program. The scripts here do not replace the analytic arguments in the
 article or assert exhaustive whole-sequence checks at primes larger than seven.
 
-## Ramification certificate
+## Optional ramification cross-check
 
-The tenth check, `lead/ramification.py`, verifies the exact discriminant and
-homogeneous partial-resultant identities for the sextic in the prism
-ramification argument. It independently certifies the resultant by integer
+The revised manuscript proves Lemma 7.3 by a short quartic-invariant argument;
+it does not use this computation. The tenth check, `lead/ramification.py`, is
+retained as an independent check of the same ramification conclusion. It
+verifies the exact discriminant and homogeneous partial-resultant identities
+for the sextic Wronskian. It certifies the resultant by integer
 Bareiss determinants on a 41-by-41 grid, with proved degree bounds of 40 in
 each parameter; interpolation therefore establishes a polynomial identity,
 not a finite-field sample. It also checks the projective point at infinity.
