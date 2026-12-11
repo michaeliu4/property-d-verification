@@ -1,0 +1,15 @@
+Arc catalecticant identity verified.
+R pencil normal form verified.
+Opposite-sign exceptional minor and common middle form verified.
+Opposite-sign minor and generic rank three at v=-2u verified.
+Opposite completions at p=11: [(0, 0), (1, 0), (2, 7), (3, 7), (0, 1), (2, 8), (9, 5)]
+Collinear triples: [((0, 1), (2, 8), (9, 5))]
+Both arc pencils dimension 2. Joint span has dimension 3.
+Septet 2 choices, number of sums, cubic rank and quartic increment: 16 10 4
+Septet 3 choices, number of sums, cubic rank and quartic increment: 24 10 5
+Collinear prisms checked at all primes from 7 through 43 for every z.
+p=11 exceptional sextet with w= (0, 2) quartic basis rows mod 11 (X^4 first): [[0, 1, 0, -1, 0], [0, 0, 1, -1, 0]]
+p=11 exceptional sextet with w= (1, 2) quartic basis rows mod 11 (X^4 first): [[0, 0, 1, 0, 0], [0, 0, 0, 1, 0]]
+p=11 exceptional sextet with w= (1, -1) quartic basis rows mod 11 (X^4 first): [[0, 0, 1, 0, 0]]
+Pairing calculation final identity verified.
+All five integer moment vectors for the fixed-divisor calculation verified.

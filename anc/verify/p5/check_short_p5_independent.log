@@ -1,0 +1,8 @@
+doubled=0 normalized=646646 admissible=646646
+doubled=1 normalized=497420 admissible=497420
+doubled=2 normalized=319770 admissible=319770
+doubled=3 normalized=333336 admissible=321708
+doubled=4 normalized=447678 admissible=438957
+doubled=5 normalized=263340 admissible=248706
+doubled=6 normalized=29260 admissible=25042
+normalized=2537450 admissible=2498249 failures=0 lengths=4,5,6,7,8,9

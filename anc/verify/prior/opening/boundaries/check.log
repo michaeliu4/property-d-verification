@@ -1,0 +1,5 @@
+Cubic and quartic moment table verified over Q[u,v].
+Bezout determinant (4) verified over Q[u,v].
+Two-prism minor (5) verified by direct substitution over Q(u,v).
+Reduced order choices of exchange.md and all 1000 ordered triples verified.
+Parallel-row width inequalities verified for all integer h from 3 to 40.

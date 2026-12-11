@@ -1,0 +1,11 @@
+OK lead/certificates.log
+OK exch/certify.log
+OK mix/audit.log
+OK prior/secondcheck/line7.log
+OK prior/secondcheck/p7_explicit.log
+OK prior/opening/boundaries/check.log
+OK prior/second/identities.log
+OK p5/check_short_p5.log
+OK p5/check_short_p5_independent.log
+OK lead/ramification.log
+All 10 recorded outputs reproduced.

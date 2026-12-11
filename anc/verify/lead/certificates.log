@@ -1,0 +1,9 @@
+All four subset sum inclusions and doubled centres verified over Z.
+D0 symbols [0, 0, 1, -1, 0] scalar 1 weights [0, 0, 1, -2, 1, -1, 1, 1, -1, 1, -2, 1]
+D1 symbols [0, 0, 1, -1, 0] scalar 1 weights [1, -2, 1, -1, 1, 1, -1, 0, 1, -2, 1, 0]
+D2 symbols [1, -2, 1, 0, 0] scalar 1 weights [1, -2, -2, 0, 1, 4, 1, -2, -2, 0, 1]
+DA symbols [0, 0, 4, -4, 1] scalar 1 weights [0, 4, -8, 4, 1, -8, 10, -3, 4, -8, 4, 0]
+E0 symbols [0, 0, 1, 0, 0] scalar 1 weights [0, 1, -2, 1, 0, -2, 4, -2, 1, -2, 1]
+E1 symbols [0, 1, -2, 1, 0] scalar 1 weights [1, -1, -2, 1, 1, 1, 1, -2, -1, 1, 0, 0]
+E2 symbols [0, 1, -2, 1, 0] scalar 1 weights [1, -1, -2, 1, 1, 0, 1, 1, -2, 0, -1, 1]
+EA symbols [1, 0, -2, 0, 1] scalar 1 weights [4, -3, -8, 4, 0, 4, 10, -8, -8, 4, 1, 0]

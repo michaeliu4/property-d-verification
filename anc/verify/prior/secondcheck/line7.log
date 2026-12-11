@@ -1,0 +1,11 @@
+p=7 N=19 support<=19
+M=1 impossible by pencils
+M=2 impossible by pencils
+M=3 impossible by pencils
+M=4 cap=1 seeds=2 tried=876948 rejected=26492 internal=121888 pruned=728570 terminal=0 OK
+M=5 cap=3 seeds=32 tried=7495723 rejected=1096488 internal=856896 pruned=5542371 terminal=0 OK
+M=6 cap=3 seeds=66 tried=7692922 rejected=582214 internal=682989 pruned=6427785 terminal=0 OK
+M=7 cap=3 seeds=93 tried=5385538 rejected=88012 internal=347479 pruned=4950097 terminal=43 OK
+M=8 cap=3 seeds=126 tried=3230080 rejected=5885 internal=168500 pruned=3055821 terminal=0 OK
+M=9 cap=3 seeds=156 tried=2897793 rejected=56 internal=152662 pruned=2686256 terminal=58975 OK
+M=10 cap=3 seeds=168 tried=3057143 rejected=0 internal=174028 pruned=2640971 terminal=242312 OK

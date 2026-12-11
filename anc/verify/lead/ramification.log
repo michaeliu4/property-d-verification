@@ -1,0 +1,6 @@
+Quartic generators, homogeneous sextic W, and Euler identity verified over Z[u,v].
+disc_t W(t,1) = -2^18 * 3^15 * Delta^5: exact polynomial computation passed.
+Res_5,5(W_X,W_Y) = 2^22 * 3^19 * Delta^5: exact polynomial computation passed.
+Independent integer Bareiss check: 1681 grid points; bidegree bounds (40,40); polynomial identity certified by interpolation.
+Infinity check: W(1,0)=-2*u^2*(u^2-1)^2*(u+2*v); if u+2*v=0, W_Y(1,0)=12*u^2*v*(u^2-1)*(v^2-1).
+For every p>=11 and Delta!=0, W has six distinct zeros on P^1 over F_pbar, including any root at infinity.
