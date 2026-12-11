@@ -4,6 +4,8 @@ Verification programs and recorded outputs accompanying *Sharp restricted sums
 in the prime affine plane and rank-two Property D*,
 [arXiv:2612.07936](https://arxiv.org/abs/2612.07936).
 
+The `arxiv-v2` tag fixes the verification files accompanying the revised paper.
+
 The suite runs ten symbolic and exhaustive checks and compares their outputs
 byte for byte with the included logs. It requires no external dataset or
 network access. The mathematical reductions and the scope of the computations
