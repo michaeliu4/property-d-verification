@@ -17,9 +17,9 @@ python3 verify.py
 ```
 
 The driver locates inputs relative to its own file, compiles C++ programs in a
-temporary directory, and compares all ten outputs byte for byte with the
+temporary directory, and compares all eleven outputs byte for byte with the
 recorded logs: the original seven checks, both complete five-element-field
-checks, and the optional ramification cross-check. No network access or other data files are needed. The expected
+checks, and two optional ramification cross-checks. No network access or other data files are needed. The expected
 summary is `verify.log`. These checks were replayed with Python 3.14,
 SymPy 1.14.0, and Apple clang 16.0.0.
 
@@ -101,6 +101,18 @@ For every prime at least eleven, nonvanishing under the stated prism
 hypotheses follows from the displayed integer factors. Its expected output
 is `lead/ramification.log`. It runs under the master command and can also
 be run separately with `python3 lead/ramification.py`.
+
+## Optional invariant-identity replay
+
+The eleventh check, `lead/invariants.py`, verifies the seven displayed or
+immediately used identities in Lemma 7.3 by exact polynomial expansion:
+the arc factorization, the formulas for I and J, the elimination identity,
+the consequence of kappa*lambda=s*nu without division, and I=J=0 for a
+general quartic with a triple root. It samples no primes or parameter values.
+The written proof gives the projective contradiction and ramification argument;
+this short script is an optional replay of its algebra. Its expected output is
+`lead/invariants.log`, and it runs under the complete driver or separately with
+`python3 lead/invariants.py`.
 
 ## Names retained in earlier executable checks
 

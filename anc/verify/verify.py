@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce all ten recorded symbolic and exhaustive checks."""
+"""Reproduce all eleven recorded symbolic and exhaustive checks."""
 from pathlib import Path
 from subprocess import run
 import tempfile
@@ -50,6 +50,7 @@ with tempfile.TemporaryDirectory() as temporary:
     check([str(binary)], "p5/check_short_p5_independent.log")
 
 py("lead/ramification")
-if checks != 10:
-    raise RuntimeError(f"Expected ten checks, ran {checks}.")
-print("All 10 recorded outputs reproduced.", flush=True)
+py("lead/invariants")
+if checks != 11:
+    raise RuntimeError(f"Expected eleven checks, ran {checks}.")
+print("All 11 recorded outputs reproduced.", flush=True)

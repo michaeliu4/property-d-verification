@@ -8,4 +8,5 @@ OK prior/second/identities.log
 OK p5/check_short_p5.log
 OK p5/check_short_p5_independent.log
 OK lead/ramification.log
-All 10 recorded outputs reproduced.
+OK lead/invariants.log
+All 11 recorded outputs reproduced.
