@@ -1,18 +1,19 @@
 # Property D verification
 
-This repository contains the verification programs and expected outputs for
+The 20-page revision of [arXiv:2612.07936](https://arxiv.org/abs/2612.07936),
 *Prescribed sums at the sharp threshold in the prime affine plane*,
-the revision of [arXiv:2612.07936](https://arxiv.org/abs/2612.07936).
+links to the verification programs on pages 2 and 19.
 
-Use the [arxiv-v2-boundary snapshot](https://github.com/michaeliu4/property-d-verification/tree/arxiv-v2-boundary)
-to reproduce the calculations in the paper. The [verification guide](anc/verify/README.md)
-describes the reductions, scope and expected counts for each calculation.
+[Download the verification files (ZIP)](https://github.com/michaeliu4/property-d-verification/archive/refs/tags/arxiv-v2-boundary.zip)
+or [browse the exact version cited in the paper](https://github.com/michaeliu4/property-d-verification/tree/arxiv-v2-boundary).
+The archive includes all programs, expected outputs and a
+[guide to the checks](anc/verify/README.md).
 
 ## Run the checks
 
 Use Python 3.10 or later with SymPy and assertions enabled, Node.js, and
-a C++17 compiler available as both `g++` and `c++`. Run the following from
-the repository root.
+a C++17 compiler available as both `g++` and `c++`. From the extracted
+folder or the root of a checkout, run
 
 ```sh
 cd anc/verify
