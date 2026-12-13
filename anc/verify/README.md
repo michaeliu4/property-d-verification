@@ -1,29 +1,28 @@
-# Verification programs
+# Prescribed sums at the sharp threshold in the prime affine plane
 
-This directory accompanies the paper's proofs of sharp restricted-sum coverage
-in the prime affine plane. It contains executable checks and their expected
-outputs. The mathematical reductions, affine normalizations, pruning rules,
-and characteristic bound are proved in the article.
+Run `python3 verify.py` in this directory. Use Python 3.10 or later with assertions enabled, SymPy, Node.js, and a C++17 compiler on the path as both `g++` and `c++`. The checks were tested with Python 3.12.7, SymPy 1.14.0, Node 25.2.1 and Apple clang 16.0.0. They need no network connection. Compiled programs live in temporary directories.
 
-## Requirements and complete replay
+The driver compares nineteen outputs byte for byte with their recorded logs. The expected terminal output is in `verify.log`. The first eleven checks accompany the earlier full-coverage argument. Eight further outputs concern the boundary theorem. No whole-plane search over sequences for any prime larger than seven is used. The uniform argument for the local incidence calculation relies on the determinant bound in the paper.
 
-Use Python 3.10 or later with SymPy, Node.js, and a C++17 compiler available
-as `g++`. Python 3.10 is required for integer `bit_count`.
-Run Python with assertions enabled: do not use `-O` or `PYTHONOPTIMIZE`.
-From this directory run:
+## Boundary at 6h terms
 
-```sh
-python3 verify.py
-```
+All paths in this table are relative to `boundary/`. For a prime p = 2h + 1, each point has mass at most h and each line mass at most 3h.
 
-The driver locates inputs relative to its own file, compiles C++ programs in a
-temporary directory, and compares all eleven outputs byte for byte with the
-recorded logs: the original seven checks, both complete five-element-field
-checks, and two optional ramification cross-checks. No network access or other data files are needed. The expected
-summary is `verify.log`. These checks were replayed with Python 3.14,
-SymPy 1.14.0, and Apple clang 16.0.0.
+| Program | Scope | Expected log |
+|---|---|---|
+| check_rows.py | Direct p-term sums on all 1, 45 and 1918 row vectors for p = 3, 5, 7. Verify each missing set against all translated and scaled patterns in the table. | rows.log |
+| verify_determinants.py | Exact rational-polynomial identities for the arc and one-triple prism minors, plus two auxiliary minors. The second needed factorization follows by setting u = 1. | determinants.log |
+| check_assembly_memberships.py | Three translated triple grids and the exceptional selection with one triple in the all-deficient case. | grid.log |
+| small/check_boundary_p5.js | The same 1,236,027 admissible normalized inputs at each of k = 5, 6. The length is an explicit argument. | small/check_boundary_p5.log, P5-six.log |
+| small/check_boundary_p7.cpp | All multiplicity profiles at each of k = 7, 8, 9. Compile once per value with -DCHOICES=k. | small/check_boundary_p7.log, P7-eight.log, P7-nine.log |
 
-The original seven checks are:
+For each k, every nonfull terminal visit must have its support on two parallel lines. The programs require full coverage at the even lengths. At p = 5 the nonfull visit counts are 105 and 0, and at p = 7 they are 471, 0 and 105. These count visits, not affine classes. The proof in the small-prime appendix explains the affine frames. Within a prefix, the sets of attainable sums are updated in descending order of the selection count, once per occurrence. Line excess and a full layer persist under extension. The verifier also compares the profile keys at p = 7 to the integer solutions of 3n3 + 2n2 + n1 = 18. The p = 3 argument in the paper is direct.
+
+## Pair spaces and full coverage at 6h + 1 terms
+
+The first eleven checks and their recorded outputs are also in the [earlier public archive](https://github.com/michaeliu4/property-d-verification/tree/arxiv-v2-reviewed). This package includes all the inputs for the new boundary result as well.
+
+The original seven checks are listed below.
 
 | Source | Exact scope |
 |---|---|
@@ -39,7 +38,7 @@ The two complete seven-element-field searches both verify lengths 6, 7, 8, 9;
 complementation gives lengths 10 through 13. Each performs exact subset-sum
 updates and discards an unfinished branch for coverage only when every completion
 is covered by the proved padding rule. The first search uses row masks and the
-second uses packed 49-bit masks. Appendix A proves the frame normalization for the profile search. The row normalization is given below. Deletion and padding extend the result
+second uses packed 49-bit masks. The small-prime appendix proves the frame normalization for the profile search. The row normalization is given below. Deletion and padding extend the result
 to every admissible size at least nineteen.
 
 For the independent row search, send a heaviest line of mass M to y=0.
@@ -51,7 +50,7 @@ the line pointwise sends a heaviest off-line point to (0,1). The remaining
 off-line labels are listed by decreasing multiplicity and then by index.
 No orbit is lost by these choices. At every insertion the eight incident
 line masses are updated. Prefix pruning uses the padding implication in
-Appendix A. Unused indices and remaining multiplicity capacity bound
+the small-prime appendix. Unused indices and remaining multiplicity capacity bound
 which prefixes can still reach nineteen occurrences.
 
 The profile search reports 198427503 attempted prefix extensions and 876494
@@ -89,8 +88,7 @@ article or assert exhaustive whole-sequence checks at primes larger than seven.
 
 ## Optional ramification cross-check
 
-The revised manuscript proves Lemma 7.3 by a short quartic-invariant argument;
-it does not use this computation. The tenth check, `lead/ramification.py`, is
+The manuscript proves the ramification lemma by a short quartic-invariant argument. The tenth check, `lead/ramification.py`, is
 retained as an independent check of the same ramification conclusion. It
 verifies the exact discriminant and homogeneous partial-resultant identities
 for the sextic Wronskian. It certifies the resultant by integer
@@ -105,7 +103,7 @@ be run separately with `python3 lead/ramification.py`.
 ## Optional invariant-identity replay
 
 The eleventh check, `lead/invariants.py`, verifies the seven displayed or
-immediately used identities in Lemma 7.3 by exact polynomial expansion:
+immediately used identities in the ramification lemma by exact polynomial expansion. These include
 the arc factorization, the formulas for I and J, the elimination identity,
 the consequence of kappa*lambda=s*nu without division, and I=J=0 for a
 general quartic with a triple root. It samples no primes or parameter values.
@@ -121,15 +119,15 @@ comments and output lines use names from their original mathematical notes;
 these are not missing input files and are never read by the programs:
 
 - `proof.md` in the opening comment of `exch/certify.py` means the bounded
-  compatibility classification now proved in Section 6.1, “The finite local calculation.” Its comment's Python 3.9 statement
+  compatibility classification now proved in the subsection “The finite local calculation.” Its comment's Python 3.9 statement
   concerns that file alone; the complete suite requires Python 3.10 or later.
 - `exchange.md` in `prior/opening/boundaries/check.log` identifies auxiliary
-  order-choice checks related to Section 7, “The prism case.” The 1000 triples
-  check the elementary three-order assertion proved in Lemma 7.2. The
+  order-choice checks related to the prism products. The 1000 triples
+  check the elementary three-order assertion proved in the outer-length appendix. The
   additional reduced order-choice cases are retained supporting arithmetic,
   not an external mathematical dependency.
 - The parallel-row inequalities in that same log are finite supporting checks
-  for the analytic reduction in Section 4, “Reduction to blocks of six.” The
+  for the analytic reduction in “Reduction to six-point blocks.” The
   full proof in the article does not infer all sizes from those finite tests.
 
 - Numbered identity labels such as `(4)` and `(5)` in the earlier symbolic logs refer to the identities in those scripts. Their labels are independent of the manuscript equation numbering.

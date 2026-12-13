@@ -1,34 +1,45 @@
 # Property D verification
 
-Verification programs and recorded outputs accompanying *Sharp restricted sums
-in the prime affine plane and rank-two Property D*,
-[arXiv:2612.07936](https://arxiv.org/abs/2612.07936).
+This repository contains the verification programs and expected outputs for
+*Prescribed sums at the sharp threshold in the prime affine plane*,
+the revision of [arXiv:2612.07936](https://arxiv.org/abs/2612.07936).
 
-The `arxiv-v2-reviewed` tag fixes the verification files accompanying the revised
-paper. The earlier `arxiv-v2` and `arxiv-v2-revised` tags remain available.
+Use the [arxiv-v2-boundary snapshot](https://github.com/michaeliu4/property-d-verification/tree/arxiv-v2-boundary)
+to reproduce the calculations in the paper. The [verification guide](anc/verify/README.md)
+describes the reductions, scope and expected counts for each calculation.
 
-The suite runs eleven symbolic and exhaustive checks and compares their outputs
-byte for byte with the included logs. The two optional ramification checks
-replay the invariant identities in the written proof and a separate resultant
-calculation. No external dataset or network access is needed. The mathematical reductions and the scope of the computations
-are described in the manuscript and the [verification guide](anc/verify/README.md).
+## Run the checks
 
-## Requirements
-
-- Python 3.10 or later with SymPy
-- Node.js
-- A C++17 compiler available as `g++`
-
-Run Python with assertions enabled; do not use `-O` or `PYTHONOPTIMIZE`.
-
-## Run all checks
-
-From the repository root:
+Use Python 3.10 or later with SymPy and assertions enabled, Node.js, and
+a C++17 compiler available as both `g++` and `c++`. Run the following from
+the repository root.
 
 ```sh
-cd anc/verify && python3 verify.py
+cd anc/verify
+python3 verify.py
 ```
 
-A successful run ends with `All 11 recorded outputs reproduced.` The driver
-builds C++ executables in a temporary directory. The expected summary is
-[`anc/verify/verify.log`](anc/verify/verify.log).
+The driver builds the C++ programs in temporary directories and compares
+19 outputs byte for byte with the recorded logs. No network connection or
+external data is needed. A successful run ends with
+
+```text
+Reproduced 11 earlier outputs and 8 boundary outputs.
+```
+
+## What is checked
+
+- **At 3p−3 terms**, the [boundary checks](anc/verify/boundary) cover the
+  one-row classification at the small primes, polynomial identities, the
+  selection of triples, and the searches at five and seven.
+- **At 3p−2 terms**, the earlier checks include the searches at five and
+  seven, the local classification of six-point configurations, and the
+  algebraic identities used in the proof. Two checks independently verify
+  calculations in the written ramification argument.
+
+The manuscript explains why these cases suffice. In particular, the extension
+of the local incidence checks to larger primes uses the determinant bound in
+Section 9. See the [expected run log](anc/verify/verify.log) for the complete list.
+
+The older `arxiv-v2`, `arxiv-v2-revised` and `arxiv-v2-reviewed` tags
+preserve previous versions of the computations.

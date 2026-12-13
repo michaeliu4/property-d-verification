@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Optional exact replay of the identities in the written ramification proof.
 
-The projective argument is in Lemma 7.3. This script checks its polynomial
+The projective argument is in the ramification lemma. This script checks its polynomial
 identities coefficientwise; it does not sample finite fields or parameters.
 """
 import sympy as sp

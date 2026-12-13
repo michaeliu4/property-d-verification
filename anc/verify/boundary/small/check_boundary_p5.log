@@ -1,0 +1,12 @@
+{
+  normalized: 1300494,
+  admissible: 1236027,
+  failures: 105,
+  twoRowFailures: 105,
+  failuresByDoubles: [
+    '0',  '0',  '0',
+    '0',  '24', '54',
+    '27'
+  ],
+  missingCountHistogram: { '1': 78, '2': 27 }
+}
