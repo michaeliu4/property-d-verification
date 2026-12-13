@@ -1,0 +1,5 @@
+PASS lower-even determinant
+PASS odd determinant
+PASS A-prism full-even determinant
+PASS R-prism full-even determinant before u=1
+All four exact determinant identities verified over Q[u,v].

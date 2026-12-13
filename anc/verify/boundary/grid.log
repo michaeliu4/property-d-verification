@@ -1,0 +1,7 @@
+PASS C triple grid gives X^2Y^2
+PASS D triple grid gives X^2Y^2
+PASS E triple grid gives X^2Y^2
+PASS D-minus-origin-plus-z has exact Y-order two
+PASS D-arc has exact Y-order two
+PASS D-(1,2)+z is an affine image of E
+All assembly-membership checks passed over Z.

@@ -9,4 +9,12 @@ OK p5/check_short_p5.log
 OK p5/check_short_p5_independent.log
 OK lead/ramification.log
 OK lead/invariants.log
-All 11 recorded outputs reproduced.
+OK boundary/rows.log
+OK boundary/grid.log
+OK boundary/determinants.log
+OK boundary/small/check_boundary_p5.log
+OK boundary/P5-six.log
+OK boundary/small/check_boundary_p7.log
+OK boundary/P7-eight.log
+OK boundary/P7-nine.log
+Reproduced 11 earlier outputs and 8 boundary outputs.
